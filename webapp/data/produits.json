@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nom": "Laptop Pro",     "prix": 999.99, "stock": 15 },
+  { "id": 2, "nom": "Souris USB",     "prix": 12.50,  "stock": 80 },
+  { "id": 3, "nom": "Clavier AZERTY", "prix": 75.00,  "stock": 30 }
+]

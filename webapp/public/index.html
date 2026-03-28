@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture 3-tiers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Architecture 3-tiers</h1>
+    <p id="statut">Chargement...</p>
+  </header>
+  <main>
+    <h2>Catalogue produits</h2>
+    <div id="produits"></div>
+  </main>
+  <script>
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('statut').textContent =
+          `${d.serveur} — ${d.heure}`;
+      });
+
+    fetch('/api/produits')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('produits').innerHTML =
+          d.data.map(p => `
+            <div class="carte">
+              <h3>${p.nom}</h3>
+              <p>Prix : <strong>${p.prix} €</strong></p>
+              <p>Stock : ${p.stock} unités</p>
+            </div>`
+          ).join('');
+      });
+  </script>
+</body>
+</html>
